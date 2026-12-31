@@ -17,7 +17,7 @@ if (form) {
 
   const choose = () => {
     const r = radios.find(r => r.checked), t = r && of(r.dataset.type);
-    picked.text = t?.total ? `Price on your website: ${many(r, t)}${rupees(t.total)} for ${nights(answer.nights)}` : '';
+    picked.text = t?.total ? `Price on your website: ${many(r, t)}${rupees(t.total)} for ${nights(answer.nights)}, GST included` : '';
   };
   const show = () => {
     for (const r of radios) {
@@ -29,7 +29,7 @@ if (form) {
     for (const p of tiles) {
       const all = answer ? p.dataset.types.split(' ').map(of).filter(Boolean) : [], priced = all.filter(t => t.total).sort((a, b) => a.total - b.total)[0];
       p.hidden = !all.length || !(priced || all.every(t => t.status === 'full'));
-      if (!p.hidden) p.textContent = priced ? `${priced.count > 1 ? `${priced.count} ${p.dataset.types.startsWith('dorm') ? 'beds' : 'rooms'}, ` : ''}${rupees(priced.total)} for ${nights(answer.nights)} from ${short(answer.in)}` : `Full on ${short(answer.in)}`;
+      if (!p.hidden) p.textContent = priced ? `${priced.count > 1 ? `${priced.count} ${p.dataset.types.startsWith('dorm') ? 'beds' : 'rooms'}, ` : ''}${rupees(priced.total)} for ${nights(answer.nights)} from ${short(answer.in)}, GST included` : `Full on ${short(answer.in)}`;
     }
     choose();
   };
@@ -49,7 +49,7 @@ if (form) {
       answer = a.types ? a : null; show();
       if (!answer) return say('For a stay this long, this far ahead or a group this big, send us the details and we work out a price.');
       const left = Object.values(a.types).some(t => t.total), who = +guests.value + +kids.value;
-      say(left ? `${short(a.in)} to ${short(a.out)}, ${nights(a.nights)}, ${who} guest${who > 1 ? 's' : ''}. Prices for the whole stay when you book direct.` : `Nothing is free online from ${short(a.in)} to ${short(a.out)}. Message us, we may still find you a room.`);
+      say(left ? `${short(a.in)} to ${short(a.out)}, ${nights(a.nights)}, ${who} guest${who > 1 ? 's' : ''}. Prices for the whole stay when you book direct, GST included.` : `Nothing is free online from ${short(a.in)} to ${short(a.out)}. Message us, we may still find you a room.`);
     } catch {
       if (my !== turn) return;
       answer = null; show(); say('Prices are not loading right now. Send your dates and we reply with the price.');
