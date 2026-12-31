@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://orangeclassic.in/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://orangeclassic.in/</loc></url>
+  <url><loc>https://orangeclassic.in/rooms/deluxe-double/</loc></url>
+  <url><loc>https://orangeclassic.in/rooms/family/</loc></url>
+  <url><loc>https://orangeclassic.in/rooms/balcony-double/</loc></url>
+  <url><loc>https://orangeclassic.in/rooms/dorm/</loc></url>
+  <url><loc>https://orangeclassic.in/rooms/deluxe-family/</loc></url>
+  <url><loc>https://orangeclassic.in/rooms/standard-double/</loc></url>
 </urlset>
