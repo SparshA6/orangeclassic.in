@@ -16,10 +16,10 @@ Three.js (MIT), Figtree (OFL), Phosphor icons (MIT). Pictures and models: the ho
 
 ## The opening scene
 - `assets/js/market.js`: basket, oranges and table, built in code, in front of the terrace view.
-- `assets/js/orange.js`: the orange that jumps out. Each peel strip is a bending beam with weight (`step`), white threads snap across the tears.
-- `assets/js/dew.js`: the water. Drops grow, run, join, leave wet trails and drip.
-- `assets/js/home.js`: the order of things. `INTRO` is the scroll in which the orange leaves the basket; `hop()` is its path.
-- To look at a moment without scrolling, in the browser console: `__home.at(-.17)` is the basket, `0` the orange on the table, `1` the end. `__home.play(p, seconds)` moves there with the physics running.
+- `assets/js/orange.js`: the orange that rolls. It can still peel (`open`), which the page no longer uses: the owner wanted only the roll (1 Jan 2027).
+- `assets/js/dew.js`: the water. The page uses still drops (`beadsOn`); `makeDew` has running ones, for a close-up.
+- `assets/js/home.js`: the camera and the roll. `LANE` is how far in front of the basket the orange rolls; `at(-.62)` to `at(.62)` are its first and last place across the screen.
+- To look at a moment without scrolling, in the browser console: `__home.at(0)` is the start, `1` the end.
 - `assets/view.webp`: the evening view from the terrace, from the owner's picture (`C:\HOC\3D Models\Golden Sunset Over Riverside Hill Town.png`, improved with AI from their film); `tools/view.py` adds the sky above it. `RIVER` in `market.js` says where the water glitters.
 - `assets/tex/`: the painted skin and wood, saved so that phones need not paint them. After changing one in the code, open the page with `?paint`, and save the canvases in `window.__tex` to that folder as webp.
 

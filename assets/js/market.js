@@ -62,7 +62,7 @@ function basket(env, few) {
 export function makeMarket(orange, C, few, done) {
   const env = orange.skin.envMap, T = C.y - 5.3, B = new THREE.Vector3(C.x - 1.5, T, C.z - 31), group = new THREE.Group();
   let seed = 23; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  // drop the oranges in and let them settle; the last one is the one that will jump
+  // drop the oranges in and let them settle; the last one sits on top
   const balls = [], add = (x, z, y, low) => balls.push({x, z, y, low, r: 4.3 + rnd() * .55});
   add(0, 0, 4, 4.4); for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + .5; add(Math.cos(a) * 8, Math.sin(a) * 8, 7, 6.3); } for (const [x, z] of [[-5.4, -4.4], [5.2, -4.8], [-6.6, 3.4]]) add(x, z, 18, 6);
   const hero = {x: 1.4, z: 2.8, y: 30, low: 6, r: R, hero: true}; balls.push(hero);
@@ -73,8 +73,7 @@ export function makeMarket(orange, C, few, done) {
       for (const b of balls) { b.y = Math.max(b.y, b.low); const rho = Math.hypot(b.x, b.z) || .01, lim = b.y < H + 1 ? wall(b.y) - .5 - b.r : wall(H) + .6 - b.r + clamp((b.y - H) / 6) * -1.5; if (rho > lim) { b.x *= lim / rho; b.z *= lim / rho; } if (b.hero) { b.x = 1.4 + (b.x - 1.4) * .5; b.z = 2.8 + (b.z - 2.8) * .5; } }
     }
   }
-  balls.pop(); const seat = new THREE.Vector3(B.x + hero.x, T + hero.y, B.z + hero.z);
-  for (const [x, z, r] of [[-17.5, -9, 4.6], [19, 1.5, 4.45], [23.5, 9.8, 4.75]]) balls.push({x, z, y: r * .985, r, loose: true});
+  for (const [x, z, r] of [[-17.5, -9, 4.6], [19, 1.5, 4.45], [28.5, -1.5, 4.75]]) balls.push({x, z, y: r * .985, r, loose: true});
 
   // one mesh for all of them, darkened where they crowd each other
   const U = few ? 36 : 52, V = few ? 26 : 36, pos = [], nor = [], col = [], uv = [], idx = [], wet = [], q = new THREE.Quaternion(), e = new THREE.Euler(), n = new THREE.Vector3(), p = new THREE.Vector3();
@@ -100,5 +99,5 @@ export function makeMarket(orange, C, few, done) {
   dim(blot(.95, .62), B.x + 2.6, B.z - 1, 42, 37, .02); const spot = blot(.92, .3); for (const b of balls) if (b.loose) dim(spot, B.x + b.x + 1.1, B.z + b.z - .4, b.r * 3.7, b.r * 3.1, .03);
   const view = terrace(done); view.position.x = C.x; view.position.z = C.z; group.add(view);
   const reach = tall => { table.position.z = C.z + (tall ? 19 : 41); back.position.z = C.z - (tall ? 93.8 : 71.8); };   // how far back the table goes
-  return {group, reach, view, heap, seat, floor: T, basket: B};
+  return {group, reach, view, heap, floor: T, basket: B};
 }

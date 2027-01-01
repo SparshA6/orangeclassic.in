@@ -183,7 +183,7 @@ export function makeOrange(renderer) {
     else for (let k = 0, n = Math.ceil(dt / .012); k < n; k++) segs.forEach((s, i) => { if (s.step(aim(i), dt / n, p || s.front() < .999 ? jolt : 0, shut)) busy = true; });
     group.gap = 1 - Math.min(...segs.map(s => s.front())); if (busy) paintAll(); return group.busy = busy;
   };
-  segs.forEach(s => s.reset()); paintAll(); group.gap = 0; group.R = R; group.skin = outer; group.segs = segs; return group;
+  segs.forEach(s => s.reset()); paintAll(); group.gap = 0; group.top = top; group.R = R; group.skin = outer; group.segs = segs; return group;
 }
 
 // soft shadow on the ground under the fruit

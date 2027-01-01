@@ -75,23 +75,15 @@ const jsonld = {
   amenityFeature: ['Free Wi-Fi', 'Room service', '24-hour reception', 'Rooftop'].map(name => ({'@type': 'LocationFeatureSpecification', name, value: true}))
 };
 
-const home = `${head({title: 'Hotel Orange Classic | Stay near Laxman Jhula, Rishikesh', desc: 'Peel open our rooms in 3D before you book. A friendly, budget hotel near Laxman Jhula in Rishikesh with private rooms, balconies and an 8-bed dorm.', url: '/', image: pic(first), early: EARLY, extra: `${PRE}<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n`})}
+const home = `${head({title: 'Hotel Orange Classic | Stay near Laxman Jhula, Rishikesh', desc: 'Walk through our rooms in 3D before you book. A friendly, budget hotel near Laxman Jhula in Rishikesh with private rooms, balconies and an 8-bed dorm.', url: '/', image: pic(first), early: EARLY, extra: `${PRE}<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n`})}
 <body class="home">
 ${nav}
 <main id="main">
-<section class="story" id="gallery" aria-label="A Deluxe Double in 3D"><div class="stage" data-r="stage">
+<section class="story" id="gallery" aria-label="Welcome"><div class="stage">
   <h1 class="title"><span>Orange</span> <span>Classic</span></h1>
-  <canvas data-r="c" aria-hidden="true"></canvas>
+  <canvas aria-hidden="true"></canvas>
   <img class="poster" src="${pic(first)}" alt="A Deluxe Double room" loading="lazy">
-  <div class="flash"></div>
   <div class="hello"><p>Private rooms and dorm beds by Laxman Jhula, Rishikesh. See your room in 3D, then book direct.</p><a class="btn dark" href="#booking">Check dates</a><a class="btn line" href="#stay">See the rooms</a></div>
-  <p class="say" data-at=".25 .37"><b>A Deluxe Double.</b> One of our real rooms, rebuilt in 3D.</p>
-  <p class="say" data-at=".43 .53"><b>Come in.</b> Shoes off, bag down.</p>
-  <p class="say" data-at=".56 .68"><b>Double bed,</b> fresh sheets, a very warm blanket.</p>
-  <p class="say" data-at=".73 .83"><b>Now the good part.</b></p>
-  <p class="say" data-at=".88 1.03"><b>Your own balcony.</b> This one has two. The street outside is simplified.</p>
-  <div class="pill" role="status"><span data-r="msg">Loading the room</span></div>
-  <div hidden><div data-r="load"></div><div data-r="bar"><i></i></div><div data-r="views"></div></div>
 </div></section>
 
 <section class="stay" id="stay"><h2>Pick your room</h2>
