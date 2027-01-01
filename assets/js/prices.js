@@ -49,7 +49,7 @@ if (form) {
       answer = a.types ? a : null; show();
       if (!answer) return say('For a stay this long, this far ahead or a group this big, send us the details and we work out a price.');
       const left = Object.values(a.types).some(t => t.total), who = +guests.value + +kids.value;
-      say(left ? `${short(a.in)} to ${short(a.out)}, ${nights(a.nights)}, ${who} guest${who > 1 ? 's' : ''}. Prices for the whole stay when you book direct, GST included.` : `Nothing is free online from ${short(a.in)} to ${short(a.out)}. Message us, we may still find you a room.`);
+      say(left ? `${short(a.in)} to ${short(a.out)}, ${nights(a.nights)}, ${who} guest${who > 1 ? 's' : ''}. Prices for the whole stay when you book direct, GST included.` : Object.values(a.types).some(t => t.status === 'ask') ? `Prices from ${short(a.in)} to ${short(a.out)} are not set yet. Send us your dates and we reply with the price.` : `Nothing is free online from ${short(a.in)} to ${short(a.out)}. Message us, we may still find you a room.`);
     } catch {
       if (my !== turn) return;
       answer = null; show(); say('Prices are not loading right now. Send your dates and we reply with the price.');
