@@ -25,8 +25,8 @@ ${early}<script type="importmap">{"imports":{"three":"/assets/vendor/three.modul
 ${extra}</head>`;
 
 // what the opening needs, asked for at once instead of one after another
-const EARLY = `<link rel="preload" href="/assets/view.webp" as="image" type="image/webp" crossorigin fetchpriority="high">\n<link rel="preconnect" href="https://hotel-fund-manager.onrender.com" crossorigin>\n`;
-const PRE = ['vendor/three.module.min.js', 'js/home.js', 'js/orange.js', 'js/dew.js', 'js/market.js', 'js/prices.js'].map(f => `<link rel="modulepreload" href="/assets/${f}">`).join('') + '\n';
+const EARLY = `<link rel="preload" href="/assets/view.webp" as="image" type="image/webp" fetchpriority="high">\n<link rel="preconnect" href="https://hotel-fund-manager.onrender.com" crossorigin>\n`;
+const PRE = ['js/prices.js'].map(f => `<link rel="modulepreload" href="/assets/${f}">`).join('') + '\n';
 const HI = waLink('Hello Hotel Orange Classic! I have a question about a room.');
 const nav = `<a class="skip" href="#main">Skip to content</a>
 <header class="nav"><a class="logo" href="/"><img src="/assets/logo.webp" width="42" height="42" alt=""><span>Orange Classic</span></a>
@@ -81,8 +81,7 @@ ${nav}
 <main id="main">
 <section class="story" id="gallery" aria-label="Welcome"><div class="stage">
   <h1 class="title"><span>Orange</span> <span>Classic</span></h1>
-  <canvas aria-hidden="true"></canvas>
-  <img class="poster" src="${pic(first)}" alt="A Deluxe Double room" loading="lazy">
+  <img class="view" src="/assets/view.webp" alt="Sunset over the Ganga and the hills at Laxman Jhula, seen from above the rooftops" width="2304" height="1826" fetchpriority="high">
   <div class="hello"><p>Private rooms and dorm beds by Laxman Jhula, Rishikesh. See your room in 3D, then book direct.</p><a class="btn dark" href="#booking">Check dates</a><a class="btn line" href="#stay">See the rooms</a></div>
 </div></section>
 
@@ -118,7 +117,7 @@ ${nav}
 <section class="faq"><h2 class="rise">Before you come</h2><div class="rise">${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 </main>
 ${footer}
-<script type="module" src="/assets/js/site.js"></script><script type="module" src="/assets/js/fun.js"></script><script type="module" src="/assets/js/home.js"></script>
+<script type="module" src="/assets/js/site.js"></script><script type="module" src="/assets/js/fun.js"></script>
 </body></html>
 `;
 

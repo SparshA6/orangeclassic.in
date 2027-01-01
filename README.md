@@ -11,17 +11,11 @@ Static site on GitHub Pages (branch `main`, domain from `CNAME`). No server need
 2. Add it to the right category in `categories.json`, under `looks` (`room` is the name you gave it in step 1; several rooms in one category become Example 1, 2, ...). `cover` is a picture name in `assets/rooms/yyy/pics` without `.webp`. `"soon": true` marks a category that can't be booked yet.
 3. `npm run build`, look at it, commit and push.
 
-The flight on the home page (`assets/js/home.js`, list `way`) is made for room 101.
 Three.js (MIT), Figtree (OFL), Phosphor icons (MIT). Pictures and models: the hotel's own.
 
-## The opening scene
-- `assets/js/market.js`: basket, oranges and table, built in code, in front of the terrace view.
-- `assets/js/orange.js`: the orange that rolls. It can still peel (`open`), which the page no longer uses: the owner wanted only the roll (1 Jan 2027).
-- `assets/js/dew.js`: the water. The page uses still drops (`beadsOn`); `makeDew` has running ones, for a close-up.
-- `assets/js/home.js`: the camera and the roll. `LANE` is how far in front of the basket the orange rolls; `at(-.62)` to `at(.62)` are its first and last place across the screen.
-- To look at a moment without scrolling, in the browser console: `__home.at(0)` is the start, `1` the end.
-- `assets/view.webp`: the evening view from the terrace, from the owner's picture (`C:\HOC\3D Models\Golden Sunset Over Riverside Hill Town.png`, improved with AI from their film); `tools/view.py` adds the sky above it. `RIVER` in `market.js` says where the water glitters.
-- `assets/tex/`: the painted skin and wood, saved so that phones need not paint them. After changing one in the code, open the page with `?paint`, and save the canvases in `window.__tex` to that folder as webp.
+## The opening
+Only the evening view and the name (owner, 1 Jan 2027: no peeling orange, no basket, no desk, no rolling orange; don't bring them back). A plain picture, no 3D on the home page.
+- `assets/view.webp`: from the owner's picture (`C:\HOC\3D Models\Golden Sunset Over Riverside Hill Town.png`, improved with AI from their film); `tools/view.py` adds the sky above it. Which part shows on a screen: `.view` in `assets/site.css`, `object-position`.
 
 ## Room tiles, extras and map (home page)
 - `categories.json`: `shots` = the pictures on a category's tile, `[room, picture, words]`, first one is the big one. A category without pictures has `plan` (its beds) and gets a drawing; when its 3D room or photos arrive, add `shots` and `looks` and remove `plan`.
